@@ -80,8 +80,8 @@
       "space s d": "diagnostics::Deploy",
       "space s c": "command_palette::Toggle",
       "space s s": "project_symbols::Toggle",
-      "space s w": ["workspace::SendKeystrokes", "v i w shift-find enter"],
-      "ctrl-shift-f": ["workspace::SendKeystrokes", "v i w shift-find enter"],
+      "space s w": "pane::DeploySearch",
+      "ctrl-shift-f": "pane::DeploySearch",
       "space b": "editor::ToggleBreakpoint",
       "space c h": [
         "task::Spawn",

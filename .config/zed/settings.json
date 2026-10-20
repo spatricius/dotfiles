@@ -36,11 +36,107 @@
     "dock": "right",
   },
   "agent": {
-    "default_model": {
-      "provider": "openrouter",
-      "model": "openrouter/owl-alpha",
-      "enable_thinking": false
+    "enable_feedback": false,
+    "tool_permissions": {
+      "default": "allow",
+      "tools": {
+        "edit_file": {
+          "default": "allow",
+          "always_deny": [
+            { "pattern": "(^|/)\\.git(/|$)" }
+          ]
+        },
+        "write_file": {
+          "default": "allow",
+          "always_deny": [
+            { "pattern": "(^|/)\\.git(/|$)" }
+          ]
+        },
+        "delete_path": {
+          "default": "confirm",
+          "always_deny": [
+            { "pattern": "(^|/)\\.git(/|$)" },
+            { "pattern": "^/etc(/|$)" },
+            { "pattern": "^/usr(/|$)" }
+          ]
+        },
+        "move_path": { "default": "allow" },
+        "copy_path": { "default": "allow" },
+        "create_directory": { "default": "allow" },
+        "terminal": {
+          "default": "confirm",
+          "always_allow": [
+            { "pattern": "^git\\s+(status|log|diff|show|blame|ls-files|ls-tree|rev-parse|rev-list|describe|shortlog|cat-file|whatchanged|show-ref|for-each-ref|merge-base|symbolic-ref|name-rev|check-ignore|check-attr|count-objects|fsck)\\b" },
+            { "pattern": "^git\\s+verify-(commit|tag|pack)\\b" },
+            { "pattern": "^git\\s+reflog(\\s+show)?\\b" },
+            { "pattern": "^git\\s+stash\\s+(list|show)\\b" },
+            { "pattern": "^git\\s+branch\\s*$" },
+            { "pattern": "^git\\s+branch\\s+(-a|-r|-v|-vv|-av|-avv|-rv|-l|--all|--remotes|--list|--show-current|--contains|--merged|--no-merged|--points-at|--column|--format|--sort)\\b" },
+            { "pattern": "^git\\s+remote\\s*$" },
+            { "pattern": "^git\\s+remote\\s+(-v|--verbose|get-url|show)\\b" },
+            { "pattern": "^git\\s+config\\s*$" },
+            { "pattern": "^git\\s+config\\s+(--get|--get-all|--get-regexp|--get-urlmatch|-l|--list)\\b" },
+            { "pattern": "^git\\s+tag\\s*$" },
+            { "pattern": "^git\\s+tag\\s+(-l|-n\\d*|--list|--contains|--points-at|--merged|--no-merged|--column|--format|--sort)\\b" },
+            { "pattern": "^git\\s+worktree\\s+list\\b" },
+            { "pattern": "^git\\s+submodule\\s+(status|summary)\\b" },
+            { "pattern": "^git\\s+notes\\s+(list|show)\\b" },
+            { "pattern": "^(ls|pwd|cat|head|tail|wc|file|stat|which|realpath|tree|rg|grep|find|echo|printf|sort|uniq|cut|tr|nl|column|rev|tac|join|paste|comm|diff|jq|basename|dirname|du|df|date|id|whoami|uname|printenv|seq)\\b" },
+            { "pattern": "^php\\s+(-l|--version)\\b" },
+            { "pattern": "^composer\\s+(validate|show|outdated|--version)\\b" }
+          ],
+          "always_confirm": [
+            { "pattern": "\\bgit\\s+(add|am|apply|bisect|checkout|cherry-pick|clean|clone|commit|fetch|filter-branch|format-patch|gc|init|merge|mv|prune|pull|push|rebase|repack|request-pull|reset|restore|revert|rm|send-email|subtree|switch|update-index|update-ref)\\b" },
+            { "pattern": "\\bgit\\s+branch\\s+(-d|-D|-m|-M|-c|-C|-u|--delete|--move|--copy|--set-upstream-to|--unset-upstream|--edit-description)\\b" },
+            { "pattern": "\\bgit\\s+remote\\s+(add|remove|rm|rename|set-head|set-branches|set-url|prune|update)\\b" },
+            { "pattern": "\\bgit\\s+tag\\s+(-d|-a|-s|-u|-f|-m|--delete|--annotate|--sign|--message|--force|--local-user)\\b" },
+            { "pattern": "\\bgit\\s+config\\s+(-e|--edit|--add|--replace-all|--unset|--unset-all|--set)\\b" },
+            { "pattern": "\\bgit\\s+config\\s+[^-]" },
+            { "pattern": "\\bgit\\s+reflog\\s+(expire|delete)\\b" },
+            { "pattern": "\\bgit\\s+stash\\s*$" },
+            { "pattern": "\\bgit\\s+stash\\s+(push|pop|apply|drop|clear|save|branch|create|store)\\b" },
+            { "pattern": "\\bgit\\s+worktree\\s+(add|remove|move|prune)\\b" },
+            { "pattern": "\\bgit\\s+submodule\\s+(add|update|init|deinit|sync|foreach|set-url|set-branch)\\b" },
+            { "pattern": "\\bgit\\s+notes\\s+(add|remove|edit|prune|append|copy)\\b" },
+            { "pattern": "^(sudo|doas)\\b" },
+            { "pattern": "\\b(rm|mv|chmod|chown|kill|pkill|dd|truncate|tee)\\b" },
+            { "pattern": "\\bsort\\b.*\\s-o\\b" },
+            { "pattern": "\\bfind\\b.*\\s-(delete|exec|execdir)\\b" },
+            { "pattern": "\\b(composer|npm|yarn|pnpm|bun)\\s+(install|require|add|remove|update|upgrade)\\b" },
+            { "pattern": "\\b(docker|docker-compose|kubectl|helm|systemctl)\\b" }
+          ],
+          "always_deny": [
+            { "pattern": ":\\s*\\(\\s*\\)\\s*\\{" },
+            { "pattern": "\\bsudo\\s+rm\\b" },
+            { "pattern": "\\bgit\\s+push\\b[^;&|]*(\\s-f(\\s|$)|\\s--force(\\s|$))" },
+            { "pattern": "\\bgit\\s+reset\\s+--hard\\b" },
+            { "pattern": "\\bgit\\s+clean\\b[^;&|]*\\s-[a-zA-Z]*f[a-zA-Z]*(\\s|$)" },
+          ]
+        },
+        "fetch": { "default": "allow" },
+        "search_web": { "default": "allow" }
+      }
     },
+    "sandbox_permissions": {
+      "network_hosts": [
+        "raw.githubusercontent.com",
+        "api.github.com"
+      ]
+    },
+    "thinking_display": "always_collapsed",
+    "expand_edit_card": false,
+    "expand_terminal_card": false,
+    "default_model": {
+      "effort": "low",
+      "enable_thinking": true,
+      "provider": "deepseek",
+      "model": "deepseek-flash"
+    },
+    "commit_message_model": {
+      "provider": "openrouter",
+      "model": "qwen/qwen3.8-27b:free"
+    },
+    "commit_message_instructions": "Write a single-sentence commit message, max 120 characters, imperative mood, no body.",
     "dock": "left",
     "favorite_models": [],
     "model_parameters": [],
@@ -55,7 +151,8 @@
   },
   "base_keymap": "JetBrains",
   "edit_predictions": {
-    "provider": "copilot",
+    "allow_data_collection": "no",
+    "provider": "zed",
   },
   "telemetry": {
     "metrics": false,
@@ -71,6 +168,9 @@
       "type": "registry"
     },
     "github-copilot-cli": {
+      "default_config_options": {
+        "mode": "https://agentclientprotocol.com/protocol/session-modes#agent"
+      },
       "type": "registry",
     },
   },
