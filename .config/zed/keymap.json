@@ -19,6 +19,8 @@
   {
     "context": "Pane",
     "bindings": {
+      "ctrl-shift-q": "pane::CloseAllItems",
+      "ctrl-alt-q": "pane::CloseOtherItems",
       "ctrl-f": "buffer_search::Deploy", // vim default: page down
       "alt-h": "pane::ActivatePreviousItem",
       "alt-l": "pane::ActivateNextItem",
@@ -72,6 +74,9 @@
   {
     "context": "VimControl && !menu",
     "bindings": {
+      "space w c": "pane::CloseAllItems",
+      "space w o": "pane::CloseOtherItems",
+      "space w w": "pane::CloseActiveItem",
       "space q": "diagnostics::Deploy",
       "space f": "editor::Format",
       "space /": "buffer_search::Deploy",
@@ -103,7 +108,7 @@
     },
   },
   {
-    "context": "(!Editor || VimControl) && !(vim_mode == insert)",
+    "context": "(!Editor || VimControl) && !(vim_mode == insert) && !Terminal",
     "bindings": {
       "space s f": "file_finder::Toggle",
       "space space": ["file_finder::Toggle", { "include_ignored": true }],
@@ -339,6 +344,12 @@
     "context": "OutlinePanel && not_editing",
     "unbind": {
       "ctrl-alt-enter": "editor::OpenExcerptsSplit",
+    },
+  },
+  {
+    "context": "Editor && extension == php",
+    "bindings": {
+      "alt-shift-k": ["task::Spawn", { "task_name": "PHP: dokumentacja konstrukcji" }],
     },
   },
 ]

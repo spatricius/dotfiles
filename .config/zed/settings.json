@@ -1,10 +1,23 @@
 {
+  "language_models": {
+    "opencode": {
+      "show_zen_models": false
+    }
+  },
   "which_key": {
     "enabled": true,
     "delay_ms": 100
   },
   "tab_bar": {
     "show": false
+  },
+  "preview_tabs": {
+    "enabled": true,
+    "enable_preview_from_file_finder": true,
+    "enable_preview_from_project_panel": true,
+    "enable_preview_from_multibuffer": true,
+    "enable_keep_preview_on_code_navigation": true,
+    "enable_preview_file_from_code_navigation": true,
   },
   "git": {
     "blame": {
@@ -54,6 +67,9 @@
         },
         "delete_path": {
           "default": "confirm",
+          "always_allow": [
+            { "pattern": "(^|/)(var|tmp)(/|$)" }
+          ],
           "always_deny": [
             { "pattern": "(^|/)\\.git(/|$)" },
             { "pattern": "^/etc(/|$)" },
@@ -64,26 +80,80 @@
         "copy_path": { "default": "allow" },
         "create_directory": { "default": "allow" },
         "terminal": {
-          "default": "confirm",
+          "default": "allow",
           "always_allow": [
-            { "pattern": "^git\\s+(status|log|diff|show|blame|ls-files|ls-tree|rev-parse|rev-list|describe|shortlog|cat-file|whatchanged|show-ref|for-each-ref|merge-base|symbolic-ref|name-rev|check-ignore|check-attr|count-objects|fsck)\\b" },
-            { "pattern": "^git\\s+verify-(commit|tag|pack)\\b" },
-            { "pattern": "^git\\s+reflog(\\s+show)?\\b" },
-            { "pattern": "^git\\s+stash\\s+(list|show)\\b" },
-            { "pattern": "^git\\s+branch\\s*$" },
-            { "pattern": "^git\\s+branch\\s+(-a|-r|-v|-vv|-av|-avv|-rv|-l|--all|--remotes|--list|--show-current|--contains|--merged|--no-merged|--points-at|--column|--format|--sort)\\b" },
-            { "pattern": "^git\\s+remote\\s*$" },
-            { "pattern": "^git\\s+remote\\s+(-v|--verbose|get-url|show)\\b" },
-            { "pattern": "^git\\s+config\\s*$" },
-            { "pattern": "^git\\s+config\\s+(--get|--get-all|--get-regexp|--get-urlmatch|-l|--list)\\b" },
-            { "pattern": "^git\\s+tag\\s*$" },
-            { "pattern": "^git\\s+tag\\s+(-l|-n\\d*|--list|--contains|--points-at|--merged|--no-merged|--column|--format|--sort)\\b" },
-            { "pattern": "^git\\s+worktree\\s+list\\b" },
-            { "pattern": "^git\\s+submodule\\s+(status|summary)\\b" },
-            { "pattern": "^git\\s+notes\\s+(list|show)\\b" },
-            { "pattern": "^(ls|pwd|cat|head|tail|wc|file|stat|which|realpath|tree|rg|grep|find|echo|printf|sort|uniq|cut|tr|nl|column|rev|tac|join|paste|comm|diff|jq|basename|dirname|du|df|date|id|whoami|uname|printenv|seq)\\b" },
-            { "pattern": "^php\\s+(-l|--version)\\b" },
-            { "pattern": "^composer\\s+(validate|show|outdated|--version)\\b" }
+            {
+              "pattern": "^git\\s+(status|log|diff|show|blame|ls-files|ls-tree|rev-parse|rev-list|describe|shortlog|cat-file|whatchanged|show-ref|for-each-ref|merge-base|symbolic-ref|name-rev|check-ignore|check-attr|count-objects|fsck)\\b"
+            },
+            {
+              "pattern": "^git\\s+verify-(commit|tag|pack)\\b"
+            },
+            {
+              "pattern": "^git\\s+reflog(\\s+show)?\\b"
+            },
+            {
+              "pattern": "^git\\s+stash\\s+(list|show)\\b"
+            },
+            {
+              "pattern": "^git\\s+branch\\s*$"
+            },
+            {
+              "pattern": "^git\\s+branch\\s+(-a|-r|-v|-vv|-av|-avv|-rv|-l|--all|--remotes|--list|--show-current|--contains|--merged|--no-merged|--points-at|--column|--format|--sort)\\b"
+            },
+            {
+              "pattern": "^git\\s+remote\\s*$"
+            },
+            {
+              "pattern": "^git\\s+remote\\s+(-v|--verbose|get-url|show)\\b"
+            },
+            {
+              "pattern": "^git\\s+config\\s*$"
+            },
+            {
+              "pattern": "^git\\s+config\\s+(--get|--get-all|--get-regexp|--get-urlmatch|-l|--list)\\b"
+            },
+            {
+              "pattern": "^git\\s+tag\\s*$"
+            },
+            {
+              "pattern": "^git\\s+tag\\s+(-l|-n\\d*|--list|--contains|--points-at|--merged|--no-merged|--column|--format|--sort)\\b"
+            },
+            {
+              "pattern": "^git\\s+worktree\\s+list\\b"
+            },
+            {
+              "pattern": "^git\\s+submodule\\s+(status|summary)\\b"
+            },
+            {
+              "pattern": "^git\\s+notes\\s+(list|show)\\b"
+            },
+            {
+              "pattern": "^(ls|pwd|cat|head|tail|wc|file|stat|which|realpath|tree|rg|grep|find|echo|printf|sort|uniq|cut|tr|nl|column|rev|tac|join|paste|comm|diff|jq|basename|dirname|du|df|date|id|whoami|uname|printenv|seq)\\b"
+            },
+            {
+              "pattern": "^php\\s+(-l|--version)\\b"
+            },
+            {
+              "pattern": "^composer\\s+(validate|show|outdated|--version)\\b"
+            },
+            {
+              "pattern": "^git\\b"
+            },
+            {
+              "pattern": "^grep\\b"
+            },
+            {
+              "pattern": "^docker\\s+compose(\\s|$)"
+            },
+            {
+              "pattern": "^tail\\b"
+            },
+            {
+              "pattern": "^docker\\s+run(\\s|$)"
+            },
+            {
+              "pattern": "^docker\\s+image(\\s|$)"
+            }
           ],
           "always_confirm": [
             { "pattern": "\\bgit\\s+(add|am|apply|bisect|checkout|cherry-pick|clean|clone|commit|fetch|filter-branch|format-patch|gc|init|merge|mv|prune|pull|push|rebase|repack|request-pull|reset|restore|revert|rm|send-email|subtree|switch|update-index|update-ref)\\b" },
@@ -118,6 +188,7 @@
       }
     },
     "sandbox_permissions": {
+      "allow_unsandboxed": true,
       "network_hosts": [
         "raw.githubusercontent.com",
         "api.github.com"
@@ -127,10 +198,10 @@
     "expand_edit_card": false,
     "expand_terminal_card": false,
     "default_model": {
-      "effort": "low",
+      "effort": "high",
       "enable_thinking": true,
-      "provider": "deepseek",
-      "model": "deepseek-flash"
+      "provider": "opencode",
+      "model": "go/deepseek-v4.1-flash"
     },
     "commit_message_model": {
       "provider": "openrouter",
@@ -152,7 +223,7 @@
   "base_keymap": "JetBrains",
   "edit_predictions": {
     "allow_data_collection": "no",
-    "provider": "zed",
+    "provider": "copilot",
   },
   "telemetry": {
     "metrics": false,
@@ -160,6 +231,14 @@
   },
   "vim_mode": true,
   "agent_servers": {
+    "opencode": {
+      "command": "/home/pat/.opencode/bin/opencode",
+      "args": ["acp"],
+      "default_config_options": {
+        "model": "opencode/deepseek-v4.1-flash-free"
+      },
+      "type": "custom"
+    },
     "claude-acp": {
       "default_config_options": {
         "mode": "auto",
@@ -183,6 +262,7 @@
     "dark": "Catppuccin Macchiato",
   },
   "vim": {
+    "default_mode": "insert",
     "toggle_relative_line_numbers": true,
     "highlight_on_yank_duration": 200,
     "use_smartcase_find": true,
